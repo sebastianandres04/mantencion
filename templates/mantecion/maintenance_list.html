@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantenimientos - Sistema de Mantenimiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-button {
+            background: #ffffff;
+            color: #34495e;
+            padding: 10px 20px;
+            border: 1px solid #e1e8ed;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-button:hover {
+            background: #34495e;
+            color: #ffffff;
+            border-color: #34495e;
+        }
+        
+        .nav-button.active {
+            background: #3498db;
+            color: #ffffff;
+            border-color: #3498db;
+        }
+        
+        .filters {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .filter-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #e1e8ed;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+        
+        .maintenance-list {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .maintenance-item {
+            padding: 20px;
+            border-bottom: 1px solid #ecf0f1;
+            transition: background 0.2s ease;
+        }
+        
+        .maintenance-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .maintenance-item:last-child {
+            border-bottom: none;
+        }
+        
+        .maintenance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .maintenance-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .maintenance-vehicle {
+            color: #3498db;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-scheduled {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-in-progress {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .maintenance-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .detail-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .maintenance-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .action-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            transition: background 0.2s ease;
+        }
+        
+        .action-button:hover {
+            background: #2980b9;
+        }
+        
+        .action-button.secondary {
+            background: #95a5a6;
+        }
+        
+        .action-button.secondary:hover {
+            background: #7f8c8d;
+        }
+        
+        .overdue-warning {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .pagination a {
+            padding: 8px 12px;
+            margin: 0 2px;
+            border: 1px solid #e1e8ed;
+            color: #34495e;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        
+        .pagination a:hover {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .pagination .current {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .maintenance-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .maintenance-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-menu {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mantenimientos</h1>
+            <p>Gestiona todos los mantenimientos programados y realizados</p>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="{% url 'mantencion:dashboard' %}" class="nav-button">Dashboard</a>
+            <a href="{% url 'mantencion:vehicle_list' %}" class="nav-button">Vehículos</a>
+            <a href="{% url 'mantencion:maintenance_list' %}" class="nav-button active">Mantenimientos</a>
+            <a href="{% url 'mantencion:evaluation_list' %}" class="nav-button">Evaluaciones</a>
+            <a href="/admin/" class="nav-button">Administración</a>
+            <a href="{% url 'polls:index' %}" class="nav-button">Encuestas</a>
+        </div>
+        
+        {% if overdue_count > 0 %}
+        <div class="overdue-warning">
+            <strong>⚠️ Atención:</strong> Tienes {{ overdue_count }} mantenimiento{{ overdue_count|pluralize }} atrasado{{ overdue_count|pluralize }}.
+        </div>
+        {% endif %}
+        
+        <div class="filters">
+            <form method="get" class="filter-form">
+                <div class="filter-group">
+                    <label class="filter-label">Estado</label>
+                    <select name="status" class="filter-select">
+                        <option value="">Todos los estados</option>
+                        {% for value, label in status_choices %}
+                        <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="nav-button" style="margin-top: 20px;">Filtrar</button>
+                <a href="{% url 'mantencion:maintenance_list' %}" class="nav-button" style="margin-top: 20px;">Limpiar</a>
+            </form>
+        </div>
+        
+        {% if maintenances %}
+            <div class="maintenance-list">
+                {% for maintenance in maintenances %}
+                <div class="maintenance-item">
+                    <div class="maintenance-header">
+                        <div>
+                            <div class="maintenance-title">{{ maintenance.maintenance_type.name }}</div>
+                            <div class="maintenance-vehicle">
+                                <a href="{% url 'mantencion:vehicle_detail' maintenance.vehicle.id %}" style="color: #3498db; text-decoration: none;">
+                                    {{ maintenance.vehicle.get_full_name }}
+                                </a>
+                            </div>
+                        </div>
+                        <span class="status-badge status-{{ maintenance.status }}">
+                            {{ maintenance.get_status_display }}
+                        </span>
+                    </div>
+                    
+                    <div class="maintenance-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Fecha Programada</span>
+                            <span class="detail-value">{{ maintenance.scheduled_date|date:"d/m/Y H:i" }}</span>
+                        </div>
+                        {% if maintenance.start_date %}
+                        <div class="detail-item">
+                            <span class="detail-label">Fecha de Inicio</span>
+                            <span class="detail-value">{{ maintenance.start_date|date:"d/m/Y H:i" }}</span>
+                        </div>
+                        {% endif %}
+                        {% if maintenance.completion_date %}
+                        <div class="detail-item">
+                            <span class="detail-label">Fecha de Finalización</span>
+                            <span class="detail-value">{{ maintenance.completion_date|date:"d/m/Y H:i" }}</span>
+                        </div>
+                        {% endif %}
+                        {% if maintenance.cost %}
+                        <div class="detail-item">
+                            <span class="detail-label">Costo</span>
+                            <span class="detail-value">${{ maintenance.cost|floatformat:0 }}</span>
+                        </div>
+                        {% endif %}
+                        <div class="detail-item">
+                            <span class="detail-label">Creado</span>
+                            <span class="detail-value">{{ maintenance.created_at|date:"d/m/Y" }}</span>
+                        </div>
+                    </div>
+                    
+                    {% if maintenance.description %}
+                    <div style="margin-bottom: 15px;">
+                        <span class="detail-label">Descripción:</span>
+                        <p style="color: #2c3e50; margin-top: 5px;">{{ maintenance.description }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="maintenance-actions">
+                        <a href="{% url 'mantencion:maintenance_detail' maintenance.id %}" class="action-button">
+                            Ver Detalles
+                        </a>
+                        <a href="/admin/mantencion/maintenance/{{ maintenance.id }}/change/" class="action-button secondary">
+                            Editar
+                        </a>
+                        {% if maintenance.evaluation %}
+                        <a href="{% url 'mantencion:evaluation_detail' maintenance.evaluation.id %}" class="action-button secondary">
+                            Evaluar
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if is_paginated %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}">&laquo; Primera</a>
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}">Anterior</a>
+                {% endif %}
+                
+                <span class="current">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                </span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}">Siguiente</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}">Última &raquo;</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <h3>No hay mantenimientos registrados</h3>
+                <p>Comienza programando tu primer mantenimiento desde el panel de administración.</p>
+                <br>
+                <a href="/admin/mantencion/maintenance/add/" class="nav-button">Programar Mantenimiento</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
